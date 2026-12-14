@@ -26,7 +26,14 @@ def validate(entry: str) -> None:
     """Check the entry against the brief before writing it."""
     if not 1 <= len(entry) <= 800:
         raise ValueError(f"entry must be 1-800 characters, got {len(entry)}")
+    if len(entry) != 752:
+        raise ValueError(f"entry must be exactly 752 characters, got {len(entry)}")
+    if "24 drops" not in entry:
+        raise ValueError("entry is missing required phrase: '24 drops'")
     lowered = entry.lower()
+    for forbidden in ("macerate", "scale"):
+        if forbidden in lowered:
+            raise ValueError(f"entry must not contain the word: {forbidden!r}")
     notes = (
         "orange",
         "bergamot",
